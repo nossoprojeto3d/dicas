@@ -657,6 +657,246 @@
       "busca": "3mf zip whatsapp arquivo não abre renomear extensão pasta com zíper baixou 3mf virou zip fatiador",
       "comparar": false,
       "video": "reel_21_3mf-zip.mp4"
+    },
+    {
+      "n": 22,
+      "titulo": "Base sem pé de elefante em 1 ajuste",
+      "tema": "Precisão",
+      "gancho": [
+        "A base da sua",
+        "impressão 3D sai",
+        "esparramada?"
+      ],
+      "lead": "A primeira camada é esmagada na mesa pra grudar bem, e por isso sai um pouco mais larga que o resto da peça. É o pé de elefante, e é ele que faz a tampa não entrar. A compensação puxa só essa camada um tiquinho pra dentro.",
+      "ajustes": [
+        {
+          "onde": "Aba Qualidade · Precisão",
+          "oque": "Compensação de pé de elefante",
+          "valor": "0.15",
+          "unidade": "mm"
+        },
+        {
+          "onde": "Aba Qualidade · Precisão",
+          "oque": "Ainda sobrou? Sobe até",
+          "valor": "0.2",
+          "unidade": "mm"
+        },
+        {
+          "onde": "Pré-visualização",
+          "oque": "Conferir a 1ª camada",
+          "valor": "Fatia e vê se a base entrou um tiquinho pra dentro",
+          "unidade": ""
+        }
+      ],
+      "porque": "A mesa quente e o bico baixo esmagam a primeira camada, que se espalha para os lados. A compensação desenha só essa camada um pouco menor, e a base fica no mesmo tamanho do resto da peça.",
+      "nota": "Começa em 0.15 mm; passar muito de 0.2 mm pode deixar a base afinada demais.",
+      "busca": "pé de elefante elephant foot base esparramada primeira camada larga tampa não encaixa não entra compensação precisão",
+      "comparar": false,
+      "video": "reel_22_pe-de-elefante.mp4"
+    },
+    {
+      "n": 23,
+      "titulo": "Textura de couro (fuzzy skin) em 3 ajustes",
+      "tema": "Acabamento",
+      "gancho": [
+        "Quer sua",
+        "impressão 3D com",
+        "textura de couro?"
+      ],
+      "lead": "O fuzzy skin faz o bico tremer de leve só nas paredes de fora. A peça sai áspera, fosca e as linhas de camada quase somem, sem lixar nada.",
+      "ajustes": [
+        {
+          "onde": "Aba Outros",
+          "oque": "Fuzzy skin",
+          "valor": "Só contorno",
+          "unidade": ""
+        },
+        {
+          "onde": "Aba Outros · Fuzzy skin",
+          "oque": "Espessura",
+          "valor": "0.3",
+          "unidade": "mm"
+        },
+        {
+          "onde": "Aba Outros · Fuzzy skin",
+          "oque": "Distância entre pontos",
+          "valor": "0.8",
+          "unidade": "mm"
+        }
+      ],
+      "porque": "O bico faz pequenos desvios aleatórios enquanto imprime a parede externa. Esses desvios criam a textura e escondem as linhas de camada; o topo não recebe o efeito e continua liso.",
+      "nota": "Quer mais áspero? Sobe a espessura. Quer mais fino? Baixa.",
+      "busca": "fuzzy skin textura couro áspero fosco esconder linhas de camada acabamento sem lixar pele",
+      "comparar": false,
+      "video": "reel_23_fuzzy-skin.mp4"
+    },
+    {
+      "n": 24,
+      "titulo": "Bico entupido: puxada a frio (cold pull) em 3 passos",
+      "tema": "Problemas",
+      "gancho": [
+        "O bico da sua",
+        "impressão 3D",
+        "vive entupindo?"
+      ],
+      "lead": "Antes de trocar o bico, faz uma puxada a frio. O filamento esfria grudado na sujeira de dentro do bico e, quando você puxa, traz a sujeira junto.",
+      "ajustes": [
+        {
+          "onde": "Bico",
+          "oque": "Aquecer e empurrar PLA até sair limpinho",
+          "valor": "220",
+          "unidade": "°C"
+        },
+        {
+          "onde": "Bico",
+          "oque": "Deixar esfriar empurrando de leve",
+          "valor": "70 a 90",
+          "unidade": "°C"
+        },
+        {
+          "onde": "Filamento",
+          "oque": "Puxar reto pra cima e olhar a ponta",
+          "valor": "Sujou? Repete",
+          "unidade": ""
+        }
+      ],
+      "porque": "Quente, o PLA preenche o bico inteiro; morno, ele fica firme mas ainda pega a sujeira. Puxado nessa temperatura, sai em uma peça só e arranca o que estava preso lá dentro.",
+      "nota": "Ponta em cone e limpa quer dizer que deu certo. Os valores são para PLA.",
+      "busca": "bico entupido entupindo cold pull puxada a frio limpar bico hotend sujeira não sai filamento extrusão falhando",
+      "comparar": false,
+      "video": "reel_24_cold-pull.mp4"
+    },
+    {
+      "n": 25,
+      "titulo": "Camada adaptativa: liso onde curva, rápido onde é reto",
+      "tema": "Acabamento",
+      "gancho": [
+        "Sua impressão 3D",
+        "demora horas pra",
+        "ficar lisinha?"
+      ],
+      "lead": "Camada fina na peça inteira é tempo jogado fora. Com a altura de camada variável, o fatiador usa camada fina só onde a peça faz curva e camada grossa nas partes retas.",
+      "ajustes": [
+        {
+          "onde": "Peça selecionada · Barra de cima",
+          "oque": "Abrir",
+          "valor": "Altura de camada variável",
+          "unidade": ""
+        },
+        {
+          "onde": "Altura de camada variável",
+          "oque": "Primeiro",
+          "valor": "Adaptativa",
+          "unidade": ""
+        },
+        {
+          "onde": "Altura de camada variável",
+          "oque": "Depois",
+          "valor": "Suavizar",
+          "unidade": ""
+        }
+      ],
+      "porque": "Nas curvas, camada grossa vira degrau visível; nas partes retas, ninguém vê a diferença. Afinando só onde precisa, o topo sai liso e o resto imprime mais rápido.",
+      "nota": "Fatia e confere na pré-visualização: curva com camada fina, reta com camada grossa.",
+      "busca": "altura de camada variável adaptativa suavizar camada fina grossa degrau curva lisa rápido tempo de impressão",
+      "comparar": false,
+      "video": "reel_25_camada-adaptativa.mp4"
+    },
+    {
+      "n": 26,
+      "titulo": "Calibração de fluxo em 3 passos",
+      "tema": "Precisão",
+      "gancho": [
+        "Sua impressão 3D",
+        "tem buraco no topo",
+        "ou sobra plástico?"
+      ],
+      "lead": "Frestas no topo ou plástico sobrando quase sempre é fluxo errado no perfil do filamento. Um teste rápido do próprio fatiador acha o valor certo.",
+      "ajustes": [
+        {
+          "onde": "Menu Calibração",
+          "oque": "Imprimir o teste",
+          "valor": "Taxa de fluxo",
+          "unidade": ""
+        },
+        {
+          "onde": "Blocos do teste",
+          "oque": "Escolher o topo mais liso",
+          "valor": "Ex.: bloco +5",
+          "unidade": ""
+        },
+        {
+          "onde": "Perfil do filamento",
+          "oque": "Fluxo atual × (100 + bloco) ÷ 100",
+          "valor": "Ex.: 0,98 × 105 ÷ 100 = 1,03",
+          "unidade": ""
+        }
+      ],
+      "porque": "Cada bloco do teste imprime com um pouco mais ou menos plástico. O bloco mais liso mostra quanto o seu filamento precisa de ajuste, e a conta leva isso para o perfil.",
+      "nota": "Salva o valor novo no perfil do filamento; cada marca ou cor pode pedir um fluxo diferente.",
+      "busca": "calibração de fluxo taxa de fluxo flow rate buraco no topo frestas sobra plástico excesso falta subextrusão sobreextrusão perfil do filamento",
+      "comparar": false,
+      "video": "reel_26_calibracao-fluxo.mp4"
+    },
+    {
+      "n": 27,
+      "titulo": "Parede fina sumindo no fatiador em 2 ajustes",
+      "tema": "Problemas",
+      "gancho": [
+        "Parede fina some",
+        "da sua impressão 3D",
+        "no fatiador?"
+      ],
+      "lead": "Não é a peça, é o gerador de paredes. O modo Clássico ignora paredes mais finas que o bico; o Arachne ajusta a largura da linha e imprime essas partes.",
+      "ajustes": [
+        {
+          "onde": "Aba Qualidade · Paredes",
+          "oque": "Gerador de paredes",
+          "valor": "Arachne",
+          "unidade": ""
+        },
+        {
+          "onde": "Aba Qualidade · Paredes",
+          "oque": "Tamanho mínimo de detalhe (se ainda sumir)",
+          "valor": "10",
+          "unidade": "%"
+        }
+      ],
+      "porque": "Com largura de linha fixa, o fatiador descarta o que é mais fino que o bico. O Arachne varia a largura da linha, e baixar o tamanho mínimo de detalhe de 25% para 10% deixa passar os detalhes mais finos.",
+      "nota": "Fatia de novo e confere na pré-visualização se a parede aparece inteira.",
+      "busca": "parede fina some sumiu não aparece fatiador arachne clássico gerador de paredes tamanho mínimo de detalhe detalhe fino",
+      "comparar": false,
+      "video": "reel_27_parede-fina-arachne.mp4"
+    },
+    {
+      "n": 28,
+      "titulo": "Suporte só onde precisa em 2 ajustes",
+      "tema": "Economia",
+      "gancho": [
+        "Sua impressão 3D",
+        "gasta mais suporte",
+        "que peça?"
+      ],
+      "lead": "Deixa o suporte nascer só embaixo das partes que ficam no ar. Com a árvore manual e a pintura de suporte, o fatiador cria suporte só onde você pintou.",
+      "ajustes": [
+        {
+          "onde": "Aba Suporte",
+          "oque": "Tipo",
+          "valor": "Árvore (manual)",
+          "unidade": ""
+        },
+        {
+          "onde": "Ferramenta Pintura de suporte",
+          "oque": "Pintar",
+          "valor": "Só embaixo do balanço",
+          "unidade": ""
+        }
+      ],
+      "porque": "No automático, o fatiador põe suporte em tudo que passa do ângulo limite. No manual, ele só cria onde você pintou: menos plástico, menos tempo e o suporte sai bem mais fácil.",
+      "nota": "Fatia e confere: o suporte tem que aparecer só nas partes pintadas.",
+      "busca": "suporte demais gasta suporte árvore manual pintura de suporte pintar suporte balanço economia plástico tempo",
+      "comparar": false,
+      "video": "reel_28_suporte-arvore.mp4"
     }
   ]
 }
