@@ -897,6 +897,42 @@
       "busca": "suporte demais gasta suporte árvore manual pintura de suporte pintar suporte balanço economia plástico tempo",
       "comparar": false,
       "video": "reel_28_suporte-arvore.mp4"
+    },
+    {
+      "n": 29,
+      "titulo": "Letra no topo nítida em 3 ajustes",
+      "tema": "Acabamento",
+      "gancho": [
+        "Letra no topo",
+        "sai falhada?",
+        "sem definição, toda borrada"
+      ],
+      "lead": "Quando o nome fica em relevo no topo da peça, três ajustes no fatiador deixam a letra cheia e nítida, sem deixar a peça inteira lenta.",
+      "ajustes": [
+        {
+          "onde": "Processo > Qualidade > Paredes",
+          "oque": "Gerador de paredes",
+          "valor": "Arachne",
+          "unidade": ""
+        },
+        {
+          "onde": "Processo > Qualidade > Largura da linha",
+          "oque": "Parede externa, parede interna e superfície superior",
+          "valor": "0.28",
+          "unidade": "mm"
+        },
+        {
+          "onde": "Lista de objetos > Modificador de faixa de altura (só na altura do texto)",
+          "oque": "Altura da camada",
+          "valor": "0.08",
+          "unidade": "mm"
+        }
+      ],
+      "porque": "O Arachne varia a largura da linha e preenche os cantinhos finos da letra. A linha mais fina desenha detalhes menores, e a camada de 0,08 mm só na faixa do texto dá definição onde importa, sem fatiar a peça toda em camada fina.",
+      "nota": "Na faixa de altura, pegue do começo ao fim do relevo da letra. Valores que usamos aqui no Nosso Projeto 3D.",
+      "busca": "letra no topo falhada borrada sem definição texto em relevo nome chaveiro arachne gerador de paredes largura de linha camada fina faixa de altura modificador altura variável",
+      "comparar": true,
+      "video": "reel_29_letra-no-topo_instagram.mp4"
     }
   ]
 }
