@@ -933,6 +933,48 @@
       "busca": "letra no topo falhada borrada sem definição texto em relevo nome chaveiro arachne gerador de paredes largura de linha camada fina faixa de altura modificador altura variável",
       "comparar": true,
       "video": "reel_29_letra-no-topo_instagram.mp4"
+    },
+    {
+      "n": 30,
+      "titulo": "Letra do chaveiro sumindo no fatiador em 3 passos",
+      "tema": "Problemas",
+      "gancho": [
+        "A letra do chaveiro",
+        "de impressão 3D",
+        "some no fatiador?"
+      ],
+      "lead": "Se a letra não aparece na prévia, ela não vai imprimir, e o problema não é a impressora. Dá zoom na prévia, faz estes ajustes e fatia de novo.",
+      "ajustes": [
+        {
+          "onde": "Aba Prévia (depois de fatiar)",
+          "oque": "Zoom em cima da letra",
+          "valor": "Tem que aparecer inteira",
+          "unidade": ""
+        },
+        {
+          "onde": "Processo > Qualidade > Paredes",
+          "oque": "Gerador de paredes",
+          "valor": "Arachne",
+          "unidade": ""
+        },
+        {
+          "onde": "Processo > Qualidade > Largura da linha",
+          "oque": "Parede externa, parede interna e superfície superior",
+          "valor": "0.28",
+          "unidade": "mm"
+        },
+        {
+          "onde": "No modelo (se ainda sumir)",
+          "oque": "Fonte ou tamanho da peça",
+          "valor": "Fonte mais grossa ou peça maior",
+          "unidade": ""
+        }
+      ],
+      "porque": "No modo Clássico a linha tem largura fixa, e o fatiador descarta o traço mais fino que ela. O Arachne varia a largura da linha e aproveita os traços finos. Mas letra fina demais pro bico não tem ajuste que resolva: aí o caminho é engrossar a fonte ou aumentar a peça.",
+      "nota": "Largura de linha que usamos aqui no Nosso Projeto 3D, com bico 0,4 mm.",
+      "busca": "letra some sumiu desaparece não aparece fatiador prévia pré-visualização chaveiro nome texto fonte fina arachne clássico gerador de paredes largura da linha engrossar fonte negrito aumentar escala bico 0.4",
+      "comparar": false,
+      "video": "reel_30_letra-chaveiro-some.mp4"
     }
   ]
 }
