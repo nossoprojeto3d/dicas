@@ -209,7 +209,7 @@ footer p{margin:0;color:var(--muted)}
   <header class="top">
     <img src="logo.png" alt="Nosso Projeto 3D">
     <div class="who">Nosso Projeto 3D<span>@nossoprojeto3d</span></div>
-    <a class="btn btn-line btn-sm" href="https://www.instagram.com/nossoprojeto3d/" target="_blank" rel="noopener">Seguir</a>
+    <a class="btn btn-line btn-sm" href="https://www.instagram.com/nossoprojeto3d/" data-link="topo" target="_blank" rel="noopener">Seguir</a>
   </header>
 
   <aside class="side">
@@ -244,7 +244,7 @@ footer p{margin:0;color:var(--muted)}
     <img src="logo.png" alt="">
     <p>Toda semana tem dica nova na série</p>
     <button class="hash" type="button" id="hash">#dicasnossoprojeto3d</button>
-    <a class="btn btn-ink" href="https://www.instagram.com/nossoprojeto3d/" target="_blank" rel="noopener">Seguir @nossoprojeto3d</a>
+    <a class="btn btn-ink" href="https://www.instagram.com/nossoprojeto3d/" data-link="rodape" target="_blank" rel="noopener">Seguir @nossoprojeto3d</a>
   </footer>
 </div>
 
@@ -262,6 +262,16 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const isNum=v=>/^[−-]?\d+([.,]\d+)?$/.test(String(v).trim());
 function setsHTML(t){return `<div class="sets">${t.sets.map(s=>{const num=isNum(s[2]),long=!num&&String(s[2]).length>12;return `<div class="set${long?' long':''}"><span class="where">${esc(s[0])}</span><span class="what">${esc(s[1])}</span><span class="val"><b${num?'':' class="t"'}>${esc(s[2])}${s[3]?`<small>${esc(s[3])}</small>`:''}</b>${num?`<button class="copy" type="button" data-copy="${esc(s[2])}" aria-label="Copiar ${esc(s[2])}">Copiar</button>`:''}</span></div>`}).join('')}</div>`}
 const whyHTML=t=>`<p class="why"><b>Por quê:</b> ${esc(t.why)}</p>`;
+
+/* ---------- medição (medicao.js, só com o aviso de cookies aceito) ---------- */
+/* o medicao.js carrega com defer: quem chega por link direto espera ele ficar pronto */
+function medir(evento,params){const vai=()=>window.np3dTrack?.(evento,{...params,pagina:'dicas'});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',vai,{once:true});else vai()}
+const nomeDica=t=>`${t.n} ${t.t}`;
+/* de onde a dica foi aberta: lista, numero, navegacao (anterior/próxima) ou link (direto do Instagram, por exemplo) */
+let origemDica='link',medeBusca;
+const veCupom=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;veCupom.disconnect();
+  medir('cupom_visto',{parceiro:'voolt3d',local:'dicas',dica:e.target.dataset.dica})}),{threshold:.6});
 
 async function loadTips(){
   try{const r=await fetch('dicas.json',{cache:'no-cache'});const d=await r.json();
@@ -288,60 +298,66 @@ function render(){const q=document.getElementById('q').value.trim().toLowerCase(
     <span class="tfoot"><span><b>${t.sets.length}</b> ajustes</span><span aria-hidden="true">→</span></span></button>`).join('');
   document.getElementById('count').textContent=items.length===1?'1 dica':items.length+' dicas';
   document.getElementById('empty').hidden=items.length>0;}
-document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;theme=b.dataset.tema;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render();});
-document.getElementById('q').addEventListener('input',render);
-document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.tcard');if(b)openTip(b.dataset.n)});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;theme=b.dataset.tema;medir('categoria_aberta',{categoria:theme,local:'filtro'});document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render();});
+document.getElementById('q').addEventListener('input',e=>{render();
+  /* mede o termo depois que a pessoa para de digitar */
+  const termo=e.currentTarget.value.trim();clearTimeout(medeBusca);if(termo.length<2)return;
+  medeBusca=setTimeout(()=>{const n=document.querySelectorAll('#grid .tcard').length;medir('busca',{termo,resultados:n,opcao:n?'achou':'nada encontrado'})},1200)});
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.tcard');if(b)openTip(b.dataset.n,'lista')});
 document.getElementById('numform').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('num').value.replace(/\D/g,'');const err=document.getElementById('err');
   if(!v){err.textContent='Digita o número que aparece no final do vídeo.';err.hidden=false;return}
-  const n=v.padStart(2,'0');if(!TIPS.find(t=>t.n===n)){err.textContent=`A dica nº ${n} ainda não está aqui. Confere o número no final do vídeo.`;err.hidden=false;return}
-  err.hidden=true;openTip(n)});
+  const n=v.padStart(2,'0');if(!TIPS.find(t=>t.n===n)){medir('dica_inexistente',{opcao:n});err.textContent=`A dica nº ${n} ainda não está aqui. Confere o número no final do vídeo.`;err.hidden=false;return}
+  err.hidden=true;openTip(n,'numero')});
 
 /* ---------- parceiro Voolt3D (aparece no fim de cada ficha) ---------- */
 const VOOLT_LINK='https://afiliado.c2cseller.com/voolt3d-nosso-projeto-6cd02a0e9be16375',VOOLT_CUPOM='NOSSOPROJETO';
-const VOOLT_HTML=`<aside class="voolt" aria-label="Cupom de desconto da Voolt3D">
+const vooltHTML=dica=>`<aside class="voolt" data-dica="${esc(dica)}" aria-label="Cupom de desconto da Voolt3D">
    <div class="cupom">
      <span class="cupom-selo" aria-hidden="true"><small>até</small><b>8%</b><small>off</small></span>
      <span class="cupom-corpo"><span class="cupom-rotulo">Voolt3D · Cupom</span><span class="cupom-codigo">${VOOLT_CUPOM}</span></span>
      <span class="cupom-botoes"><button type="button" class="cupom-acao" data-cupom="${VOOLT_CUPOM}" aria-label="Copiar o cupom ${VOOLT_CUPOM}">Copiar</button>
-     <a class="cupom-ir" href="${VOOLT_LINK}" data-link="dicas.voolt" data-evento="clique_afiliado" data-parceiro="voolt3d" target="_blank" rel="sponsored noopener noreferrer" aria-label="Ir para a Voolt3D">↗</a></span>
+     <a class="cupom-ir" href="${VOOLT_LINK}" data-link="dicas.voolt" data-evento="clique_afiliado" data-parceiro="voolt3d" data-dica="${esc(dica)}" target="_blank" rel="sponsored noopener noreferrer" aria-label="Ir para a Voolt3D">↗</a></span>
    </div></aside>`;
 
 /* ---------- ficha completa ---------- */
 const wrap=document.querySelector('.wrap'),tela=document.getElementById('tela'),telaBody=document.getElementById('telaBody'),telaNav=document.getElementById('telaNav');
 const TITULO=document.title;let rolagemLista=0,veioDaLista=false;
 /* abrir uma dica = ir para #dica-NN (cria um passo no histórico, então o voltar do celular volta para a lista) */
-function openTip(n){veioDaLista=!tela.hidden?veioDaLista:true;location.hash='dica-'+n}
+function openTip(n,origem){origemDica=origem;veioDaLista=!tela.hidden?veioDaLista:true;location.hash='dica-'+n}
 function renderTip(t){
-  telaBody.dataset.n=t.n;telaBody.innerHTML=`<div class="meta"><span>Nº ${t.n} · ${esc(t.tema)}</span></div>
+  telaBody.dataset.n=t.n;telaBody.dataset.dica=nomeDica(t);telaBody.innerHTML=`<div class="meta"><span>Nº ${t.n} · ${esc(t.tema)}</span></div>
    <h2 id="tip-title">${esc(t.t)}</h2>
    <p class="lead">${esc(t.lead)}</p>
    <div class="card">${setsHTML(t)}${whyHTML(t)}</div>
    ${t.note?`<p class="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(t.note)}</p>`:''}
-   ${VOOLT_HTML}`;
+   ${vooltHTML(nomeDica(t))}`;
+  veCupom.disconnect();
   const ord=[...TIPS].sort((a,b)=>+a.n-+b.n),i=ord.findIndex(x=>x.n===t.n),ant=ord[i-1],prox=ord[i+1];
   telaNav.innerHTML=(ant?`<a class="ant" href="#dica-${ant.n}" data-troca><span>← Dica ${ant.n}</span>${esc(ant.t)}</a>`:'')+(prox?`<a class="prox" href="#dica-${prox.n}" data-troca><span>Dica ${prox.n} →</span>${esc(prox.t)}</a>`:'');
   document.title=`Dica ${t.n}: ${t.t} · Nosso Projeto 3D`;}
 function rota(){const m=location.hash.match(/^#dica-(\d+)$/),t=m&&TIPS.find(x=>x.n===m[1].padStart(2,'0'));
-  if(t){if(!wrap.hidden)rolagemLista=scrollY;renderTip(t);wrap.hidden=true;tela.hidden=false;scrollTo(0,0);document.getElementById('tip-title').setAttribute('tabindex','-1');document.getElementById('tip-title').focus({preventScroll:true});return}
+  if(t){if(!wrap.hidden)rolagemLista=scrollY;renderTip(t);wrap.hidden=true;tela.hidden=false;veCupom.observe(telaBody.querySelector('.voolt'));
+    medir('dica_aberta',{dica:nomeDica(t),categoria:t.tema,local:origemDica});origemDica='link';scrollTo(0,0);document.getElementById('tip-title').setAttribute('tabindex','-1');document.getElementById('tip-title').focus({preventScroll:true});return}
   const estava=!tela.hidden,n=estava&&telaBody.dataset.n;tela.hidden=true;wrap.hidden=false;document.title=TITULO;
   if(estava){scrollTo(0,rolagemLista);const c=n&&document.querySelector(`.tcard[data-n="${n}"]`);if(c)c.focus({preventScroll:true})}}
 function voltar(){if(veioDaLista){veioDaLista=false;history.back()}else{history.replaceState(null,'',location.pathname+location.search);rota()}}
 document.getElementById('voltar').addEventListener('click',e=>{e.preventDefault();voltar()});
 /* anterior/próxima trocam a dica sem empilhar no histórico: o voltar continua levando à lista */
-telaNav.addEventListener('click',e=>{const a=e.target.closest('[data-troca]');if(!a)return;e.preventDefault();location.replace(a.getAttribute('href'))});
+telaNav.addEventListener('click',e=>{const a=e.target.closest('[data-troca]');if(!a)return;e.preventDefault();origemDica='navegacao';location.replace(a.getAttribute('href'))});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tela.hidden)voltar()});
 function fromHash(){rota()}
 window.addEventListener('hashchange',rota);
 
 /* ---------- copiar ---------- */
 async function copyText(txt,btn,label){try{await navigator.clipboard.writeText(txt);btn.classList.add('done');btn.textContent='Copiado'}catch(e){btn.textContent=txt}setTimeout(()=>{btn.classList.remove('done');btn.textContent=label},1600)}
-document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(b)copyText(b.dataset.copy,b,'Copiar')});
+document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;copyText(b.dataset.copy,b,'Copiar');
+  medir('ajuste_copiado',{dica:b.closest('[data-dica]').dataset.dica,opcao:b.closest('.set').querySelector('.what').textContent})});
 /* cupom da Voolt3D: copia, troca o rótulo por "Copiado" e mede */
 document.addEventListener('click',async e=>{const r=e.target.closest('[data-cupom]');if(!r)return;const b=r.closest('.cupom');
   try{await navigator.clipboard.writeText(r.dataset.cupom)}catch(_){}
   b.classList.add('copiado');r.textContent='Copiado';setTimeout(()=>{b.classList.remove('copiado');r.textContent='Copiar'},1800);
-  window.np3dTrack?.('cupom_copiado',{parceiro:'voolt3d',local:'dicas'})});
-document.getElementById('hash').addEventListener('click',e=>copyText('#dicasnossoprojeto3d',e.currentTarget,'#dicasnossoprojeto3d'));
+  medir('cupom_copiado',{parceiro:'voolt3d',local:'dicas',dica:b.closest('[data-dica]').dataset.dica})});
+document.getElementById('hash').addEventListener('click',e=>{copyText('#dicasnossoprojeto3d',e.currentTarget,'#dicasnossoprojeto3d');medir('hashtag_copiada')});
 
 loadTips();
 </script>
